@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#f2f2f2"/>
+  <rect x="80" y="80" width="1440" height="840" fill="none" stroke="#111" stroke-width="2"/>
+  <path d="M80 80 L1520 920 M1520 80 L80 920" fill="none" stroke="#d0d0d0" stroke-width="2"/>
+  <text x="800" y="518" text-anchor="middle" fill="#111" font-family="Inter, Helvetica, Arial, sans-serif" font-size="42" letter-spacing="10">IMAGE</text>
+</svg>

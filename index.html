@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Electrical Engineering @ Santa Clara University. Building for defense, robotics, and energy."
+    />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Zaver — Electrical Engineering</title>
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#hero">Zaver</a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="hero" class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <h1 id="hero-title" class="hero-title js-reveal" data-field="name">Zaver</h1>
+          <p class="hero-tagline js-reveal" data-field="tagline">
+            Electrical Engineering @ Santa Clara University. Building for defense, robotics, and energy.
+          </p>
+        </div>
+      </section>
+
+      <section id="about" class="section" aria-labelledby="about-title">
+        <div class="wrap about-layout js-reveal">
+          <p class="kicker">About</p>
+          <div class="about-copy">
+            <h2 id="about-title" class="statement" data-field="about-lead">
+              First-year Electrical Engineering student at Santa Clara University.
+            </h2>
+            <p class="about-detail" data-field="about-detail">
+              Expected graduation June 2030. Seeking internships in defense, robotics, and energy.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="wrap">
+          <h2 id="projects-title" class="section-title js-reveal">Projects</h2>
+          <div class="project-grid" data-projects></div>
+          <noscript>
+            <ul class="noscript-list">
+              <li>
+                <a href="https://github.com/zaver-gellon">Autonomous Non-Kinetic Interceptor Drone</a>
+              </li>
+              <li>
+                <a href="https://github.com/zaver-gellon">LiPo Battery Management System Board</a>
+              </li>
+            </ul>
+          </noscript>
+        </div>
+      </section>
+
+      <section id="contact" class="section" aria-labelledby="contact-title">
+        <div class="wrap">
+          <h2 id="contact-title" class="section-title js-reveal">Contact</h2>
+          <ul class="contact-list js-reveal" data-contact>
+            <li>
+              <a class="contact-link" href="https://github.com/zaver-gellon">
+                <span class="contact-label">GitHub</span>
+                <span class="contact-text">github.com/zaver-gellon</span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-link" href="mailto:your.email@example.com">
+                <span class="contact-label">Email</span>
+                <span class="contact-text">your.email@example.com</span>
+                <span class="contact-aside"><span class="placeholder-note">Placeholder</span></span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-link" href="https://www.linkedin.com/in/your-handle">
+                <span class="contact-label">LinkedIn</span>
+                <span class="contact-text">linkedin.com/in/your-handle</span>
+                <span class="contact-aside"><span class="placeholder-note">Placeholder</span></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© <span data-year>2026</span> <span data-field="footer-name">Zaver</span></p>
+      </div>
+    </footer>
+
+    <script src="data/site.js"></script>
+    <script src="data/projects.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

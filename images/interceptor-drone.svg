@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#f3f3f3"/>
+  <g fill="none" stroke="#e1e1e1" stroke-width="1">
+    <path d="M80 200 H1520 M80 800 H1520 M200 80 V920 M1400 80 V920"/>
+  </g>
+  <g fill="none" stroke="#111" stroke-width="1.5">
+    <path d="M72 72 H140 M72 72 V140"/>
+    <path d="M1528 72 H1460 M1528 72 V140"/>
+    <path d="M72 928 H140 M72 928 V860"/>
+    <path d="M1528 928 H1460 M1528 928 V860"/>
+  </g>
+  <g stroke="#111" stroke-linecap="round">
+    <path d="M800 500 L470 270" fill="none" stroke-width="22"/>
+    <path d="M800 500 L1130 270" fill="none" stroke-width="22"/>
+    <path d="M800 500 L470 730" fill="none" stroke-width="22"/>
+    <path d="M800 500 L1130 730" fill="none" stroke-width="22"/>
+  </g>
+  <g fill="#f3f3f3" stroke="#111" stroke-width="8">
+    <circle cx="470" cy="270" r="92"/>
+    <circle cx="1130" cy="270" r="92"/>
+    <circle cx="470" cy="730" r="92"/>
+    <circle cx="1130" cy="730" r="92"/>
+  </g>
+  <g fill="none" stroke="#bdbdbd" stroke-width="2">
+    <circle cx="470" cy="270" r="124"/>
+    <circle cx="1130" cy="270" r="124"/>
+    <circle cx="470" cy="730" r="124"/>
+    <circle cx="1130" cy="730" r="124"/>
+  </g>
+  <g fill="#111">
+    <circle cx="470" cy="270" r="14"/>
+    <circle cx="1130" cy="270" r="14"/>
+    <circle cx="470" cy="730" r="14"/>
+    <circle cx="1130" cy="730" r="14"/>
+  </g>
+  <ellipse cx="800" cy="500" rx="46" ry="108" fill="#111"/>
+  <circle cx="800" cy="418" r="8" fill="#f3f3f3"/>
+  <text x="168" y="890" fill="#5c5c5c" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" letter-spacing="4">FIG. 01 — INTERCEPTOR</text>
+</svg>
