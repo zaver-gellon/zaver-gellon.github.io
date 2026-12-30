@@ -56,6 +56,18 @@
             <span class="status-pill">Design phase</span>
             <span class="status-pill">Target early 2027</span>
           </div>
+          <!-- Temporary concept art. To swap later, replace images/hybrid-power-system.png and update this src if the filename changes. -->
+          <figure class="project-illustration js-reveal">
+            <img
+              src="../images/hybrid-power-system.png"
+              alt="Concept illustration of a LiPo pack connected to a converter board, a three-cell supercapacitor bank, and a motor output, with a target-detected signal"
+              width="2400"
+              height="1500"
+            />
+            <figcaption>
+              Concept illustration. Not a photo of built hardware, and not to scale.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -325,27 +337,27 @@
               <p class="phase-index">01 · Cruise</p>
               <h3>LiPo feeds the bus</h3>
               <p>
-                The drone flies normally. The LiPo supplies the ESCs through the
-                cutoff switches. The converter stays idle, or holds the bank at a
-                standby voltage.
+                In the planned cruise state, the drone would fly normally. The
+                LiPo would supply the ESCs through the cutoff switches. The
+                converter would stay idle, or hold the bank at a standby voltage.
               </p>
             </article>
             <article class="phase-card js-reveal">
               <p class="phase-index">02 · Pre-charge</p>
               <h3>Bus charges the bank</h3>
               <p>
-                After a target-spotted signal, the converter runs in buck mode
-                and charges the bank at a controlled current, so sprint power is
-                ready before the chase.
+                After a target-spotted signal, the converter would run in buck
+                mode and charge the bank at a controlled current, so sprint
+                power would be ready before the chase.
               </p>
             </article>
             <article class="phase-card js-reveal">
               <p class="phase-index">03 · Sprint</p>
               <h3>Bank supports the bus</h3>
               <p>
-                The converter runs in boost mode and discharges the bank onto
-                the bus. The LiPo should see a smaller current spike and less
-                voltage sag.
+                The converter would run in boost mode and discharge the bank
+                onto the bus. The LiPo should then see a smaller current spike
+                and less voltage sag.
               </p>
             </article>
             <article class="phase-card js-reveal">
@@ -532,11 +544,11 @@
               <p class="subsystem-kicker">Sensing</p>
               <h3>INA226 monitors, 1 mΩ shunts, NTC thermistors</h3>
               <p>
-                Two INA226 devices read bus-side and bank-side voltage and
-                current over I2C. A 1 mΩ shunt drops 25 mV at 25 A, inside the
-                INA226 ±81.92 mV range. Murata 10 kΩ NTC sensors watch pack and
-                converter temperature. Bank cell taps go to the MCU ADC through
-                dividers.
+                Two INA226 devices are planned to read bus-side and bank-side
+                voltage and current over I2C. A 1 mΩ shunt would drop 25 mV at
+                25 A, inside the INA226 ±81.92 mV range. Murata 10 kΩ NTC
+                sensors are planned to watch pack and converter temperature.
+                Bank cell taps would go to the MCU ADC through dividers.
               </p>
             </article>
             <article class="subsystem js-reveal">
@@ -676,7 +688,7 @@
           </p>
           <p class="project-copy js-reveal">
             A December 15 weight check put estimated all-up weight near 1.70 kg
-            with the hybrid system installed, against 5.33 kg of maximum thrust
+            with the hybrid system included in the estimate, against 5.33 kg of maximum thrust
             from the stock X500 motors. That is about 3.1:1 thrust-to-weight on
             paper. The finished aircraft still has to be weighed, and thrust
             margin and center of gravity rechecked, before a first flight with
@@ -776,9 +788,9 @@
             <li>Do not change cell chemistry or construction. Retire any pack that is puffed, punctured, or damaged.</li>
             <li>Treat a charged supercapacitor bank as live. Never exceed 2.7 V on a cell. Discharge through a resistor before handling.</li>
             <li>Never connect an empty bank straight to a pack. Charge through the converter or a current-limiting resistor.</li>
-            <li>First power-up uses a current-limited supply and a resistor load, then a small bring-up pack, then the flight pack.</li>
-            <li>Check dead time and the switch-node waveform on a scope before applying real power. Shoot-through can destroy MOSFETs.</li>
-            <li>Prove over-current, over-voltage, and over-temperature trips with the supply current-limited. Never short-circuit test a LiPo.</li>
+            <li>First power-up would use a current-limited supply and a resistor load, then a small bring-up pack, then the flight pack.</li>
+            <li>Dead time and the switch-node waveform would be checked on a scope before applying real power. Shoot-through can destroy MOSFETs.</li>
+            <li>Over-current, over-voltage, and over-temperature trips would be proved with the supply current-limited. A LiPo would never be short-circuit tested.</li>
             <li>Test order: bench, then props-off in the airframe, then tethered, then free flight.</li>
           </ul>
         </div>

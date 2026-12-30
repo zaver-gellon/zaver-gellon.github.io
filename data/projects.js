@@ -15,8 +15,9 @@ window.PROJECTS = [
     title: "Hybrid LiPo + Supercapacitor Power System",
     description:
       "In progress, design phase. A power-electronics add-on for the interceptor: the 4S LiPo supplies cruise, and a supercapacitor bank is planned to cover the sprint.",
-    image: "images/hybrid-power.svg",
-    alt: "Line drawing of a four-cell LiPo pack, a converter board, and a supercapacitor bank",
+    // Temporary card art. Replace this file, or point image at the new drawing.
+    image: "images/hybrid-power-system.png",
+    alt: "Concept illustration of a LiPo pack, converter board, three supercapacitors, and a motor output",
     href: "projects/hybrid-power.html",
     linkLabel: "View project",
   },
@@ -24,8 +25,9 @@ window.PROJECTS = [
     title: "Low-Power Ground Vibration Sensor",
     description:
       "In progress, concept stage. A planned geophone sensor with a low-noise analog front end, battery power, and a sleep mode, for perimeter and seismic monitoring.",
-    image: "images/vibration-sensor.svg",
-    alt: "Line drawing of a ground geophone connected to an analog sensor board",
+    // Temporary card art. Replace this file, or point image at the new drawing.
+    image: "images/ground-vibration-sensor.png",
+    alt: "Concept illustration of a geophone in the ground connected to a board with amplifier, filter, ADC, microcontroller, and battery",
     href: "projects/vibration-sensor.html",
     linkLabel: "View project",
   },

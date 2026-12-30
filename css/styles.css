@@ -282,15 +282,9 @@ a:visited {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   filter: grayscale(1);
-  transform: scale(1.001);
-  transition: transform 0.7s var(--ease);
-}
-
-.project-card:hover .project-media img,
-.project-card:focus-within .project-media img {
-  transform: scale(1.035);
 }
 
 .project-index {
@@ -832,6 +826,25 @@ a:visited {
   font-weight: 500;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
+}
+
+.project-illustration {
+  margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+}
+
+.project-illustration img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #e4e4e4;
+  background: var(--soft);
+  filter: grayscale(1);
+}
+
+.project-illustration figcaption {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
 }
 
 .project-photos {

@@ -56,6 +56,15 @@ Put image files in [`images/`](images/). JPG, PNG, WEBP, GIF, and SVG all work. 
 
 Photos are shown in grayscale even if the file has color. `images/placeholder.svg` is used when a path is empty or the file is missing. `images/favicon.svg` is the tab icon.
 
+Temporary concept art is in place until more technical drawings arrive:
+
+- Hybrid power card: `image` in [`data/projects.js`](data/projects.js), currently `images/hybrid-power-system.png`
+- Hybrid power page: the `<img>` near the top of [`projects/hybrid-power.html`](projects/hybrid-power.html)
+- Vibration sensor card: `image` in [`data/projects.js`](data/projects.js), currently `images/ground-vibration-sensor.png`
+- Vibration sensor page: the `<img>` near the top of [`projects/vibration-sensor.html`](projects/vibration-sensor.html)
+
+To swap a drawing, replace the file in `images/` or point those two references at the new file. Keep the page caption clear that the art is a concept illustration, not a photo of built hardware, and not to scale. The block diagrams on each project page are separate and should stay.
+
 ## Edit email, LinkedIn, and the intro
 
 Edit `data/site.js`.
