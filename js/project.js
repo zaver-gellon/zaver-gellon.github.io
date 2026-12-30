@@ -2,7 +2,7 @@
   "use strict";
 
   var site = window.SITE;
-  var project = window.HYBRID_POWER;
+  var project = window.PROJECT_PAGE || window.HYBRID_POWER;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function element(tag, className) {
@@ -149,23 +149,27 @@
     if (!body || !Array.isArray(rows)) return;
     body.textContent = "";
 
+    var simple = rows.length > 0 && rows[0] && Object.prototype.hasOwnProperty.call(rows[0], "result");
+
     rows.forEach(function (row) {
       var tr = document.createElement("tr");
-      [
-        row.metric,
-        pending(row.without),
-        pending(row.withSystem),
-        pending(row.change),
-        row.method || "",
-      ].forEach(function (value, index) {
+      var values = simple
+        ? [row.metric, pending(row.result), row.method || ""]
+        : [row.metric, pending(row.without), pending(row.withSystem), pending(row.change), row.method || ""];
+      var labels = simple
+        ? ["Check", "Result", "How it will be checked"]
+        : ["Metric", "Without system", "With system", "Change", "How it will be measured"];
+
+      values.forEach(function (value, index) {
         var cell = document.createElement(index === 0 ? "th" : "td");
         if (index === 0) cell.scope = "row";
         cell.textContent = value;
-        cell.setAttribute(
-          "data-label",
-          ["Metric", "Without system", "With system", "Change", "How it will be measured"][index]
-        );
-        if (!row.without && index > 0 && index < 4) cell.className = "is-pending";
+        cell.setAttribute("data-label", labels[index]);
+        if (simple) {
+          if (!row.result && index === 1) cell.className = "is-pending";
+        } else if (!row.without && index > 0 && index < 4) {
+          cell.className = "is-pending";
+        }
         tr.appendChild(cell);
       });
       body.appendChild(tr);

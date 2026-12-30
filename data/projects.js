@@ -20,4 +20,13 @@ window.PROJECTS = [
     href: "projects/hybrid-power.html",
     linkLabel: "View project",
   },
+  {
+    title: "Low-Power Ground Vibration Sensor",
+    description:
+      "In progress, concept stage. A planned geophone sensor with a low-noise analog front end, battery power, and a sleep mode, for perimeter and seismic monitoring.",
+    image: "images/vibration-sensor.svg",
+    alt: "Line drawing of a ground geophone connected to an analog sensor board",
+    href: "projects/vibration-sensor.html",
+    linkLabel: "View project",
+  },
 ];

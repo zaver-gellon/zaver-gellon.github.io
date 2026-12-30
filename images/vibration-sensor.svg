@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#f3f3f3"/>
+  <g fill="none" stroke="#e1e1e1" stroke-width="1">
+    <path d="M80 200 H1520 M80 800 H1520 M200 80 V920 M1400 80 V920"/>
+  </g>
+  <g fill="none" stroke="#111" stroke-width="1.5">
+    <path d="M72 72 H140 M72 72 V140"/>
+    <path d="M1528 72 H1460 M1528 72 V140"/>
+    <path d="M72 928 H140 M72 928 V860"/>
+    <path d="M1528 928 H1460 M1528 928 V860"/>
+  </g>
+  <path d="M180 620 H620" fill="none" stroke="#111" stroke-width="3"/>
+  <path d="M400 620 V430" fill="none" stroke="#111" stroke-width="4"/>
+  <rect x="355" y="300" width="90" height="130" rx="8" fill="#f7f7f7" stroke="#111" stroke-width="3"/>
+  <circle cx="400" cy="365" r="18" fill="none" stroke="#111" stroke-width="3"/>
+  <path d="M400 347 V383 M382 365 H418" fill="none" stroke="#111" stroke-width="2"/>
+  <g fill="none" stroke="#9a9a9a" stroke-width="2">
+    <path d="M250 660 Q400 700 550 660"/>
+    <path d="M220 700 Q400 750 580 700"/>
+    <path d="M190 740 Q400 800 610 740"/>
+  </g>
+  <path d="M445 365 H760" fill="none" stroke="#111" stroke-width="3"/>
+  <rect x="760" y="250" width="560" height="460" rx="10" fill="#f7f7f7" stroke="#111" stroke-width="3"/>
+  <g fill="#f7f7f7" stroke="#111" stroke-width="3">
+    <rect x="810" y="310" width="140" height="90"/>
+    <rect x="990" y="310" width="140" height="90"/>
+    <rect x="1170" y="310" width="100" height="90"/>
+    <rect x="810" y="460" width="200" height="90"/>
+    <rect x="1060" y="460" width="210" height="160"/>
+  </g>
+  <g fill="none" stroke="#111" stroke-width="2">
+    <path d="M950 355 H990"/>
+    <path d="M1130 355 H1170"/>
+    <path d="M880 400 V460"/>
+    <path d="M1010 505 H1060"/>
+  </g>
+  <g fill="#111">
+    <rect x="1090" y="500" width="36" height="80"/>
+    <rect x="1140" y="520" width="36" height="60"/>
+    <rect x="1190" y="490" width="36" height="90"/>
+  </g>
+  <text x="168" y="890" fill="#5c5c5c" font-family="Inter, Helvetica, Arial, sans-serif" font-size="22" letter-spacing="4">FIG. 03 — VIBRATION SENSOR</text>
+</svg>

@@ -43,6 +43,13 @@ The hybrid LiPo + supercapacitor page is [`projects/hybrid-power.html`](projects
 - Demo video: set `video` to the video URL when it exists. The link stays hidden while the field is empty.
 - Results: fill `without`, `withSystem`, and `change` for each metric. Empty cells stay marked Pending.
 
+## Update the vibration sensor project
+
+The ground vibration sensor page is [`projects/vibration-sensor.html`](projects/vibration-sensor.html). Optional media and measured results live in [`data/vibration-sensor.js`](data/vibration-sensor.js).
+
+- Photos, GitHub, and the demo video work the same way as the hybrid power page. Empty fields stay hidden.
+- Results: fill `result` for each check. Empty cells stay marked Pending.
+
 ## Swap images
 
 Put image files in [`images/`](images/). JPG, PNG, WEBP, GIF, and SVG all work. Reference the file from the project entry, for example `images/drone.jpg`.

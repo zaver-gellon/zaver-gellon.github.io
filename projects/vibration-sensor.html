@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Low-power ground vibration sensor concept. Geophone sensing with a planned analog front end, by Zaver Gellon."
+    />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Low-Power Ground Vibration Sensor — Zaver</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../index.html">Zaver</a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="project-title">
+        <div class="wrap">
+          <a class="project-back js-reveal" href="../index.html#projects">
+            <span class="arrow" aria-hidden="true">←</span>
+            <span>Projects</span>
+          </a>
+          <p class="project-kicker js-reveal">Project 03 · Hardware</p>
+          <h1 id="project-title" class="project-hero-title js-reveal">
+            Low-Power Ground Vibration Sensor
+          </h1>
+          <p class="project-lead js-reveal">
+            A planned geophone sensor with a custom low-noise analog front end,
+            battery power, and a sleep mode. The goal is to record small ground
+            motion for perimeter and seismic monitoring.
+          </p>
+          <div class="status-row js-reveal">
+            <span class="status-pill">In progress</span>
+            <span class="status-pill">Concept stage</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="summary-title">
+        <div class="wrap">
+          <h2 id="summary-title" class="js-reveal">Summary and status</h2>
+          <p class="project-copy js-reveal">
+            As of December 30, 2026, this project is a concept only. The idea,
+            intended uses, and a block-level plan are written down. Nothing has
+            been designed in detail, simulated, built, or tested. No parts have
+            been chosen.
+          </p>
+          <p class="project-copy js-reveal">
+            The planned hardware is a geophone, a low-noise analog front end on
+            its own PCB, an analog-to-digital converter, battery power, and a
+            low-power sleep mode. This project is meant to add precision analog
+            design beside the interceptor drone and the hybrid power system.
+          </p>
+          <p class="project-copy js-reveal">
+            My focus is hardware design, assembly, and testing. Firmware is
+            developed using AI assistance.
+          </p>
+          <ul class="project-resources js-reveal" data-project-links hidden></ul>
+          <div class="project-photos js-reveal" data-project-photos hidden></div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="concept-title">
+        <div class="wrap">
+          <h2 id="concept-title" class="js-reveal">Concept</h2>
+          <p class="project-copy js-reveal">
+            A geophone turns ground velocity into a small electrical signal.
+            Footsteps, vehicles, and distant seismic motion can all produce
+            signals that are easy to lose in noise if the analog path is careless.
+            The concept is to put the sensor, amplification, filtering, and
+            conversion on a dedicated board, then let the electronics sleep
+            between events so a battery can last in the field.
+          </p>
+          <p class="project-copy js-reveal">
+            The planned output is a recorded waveform and a simple event flag,
+            not a finished detection product. Later work would decide how much
+            processing stays on the board and how much is reviewed on a laptop.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="motivation-title">
+        <div class="wrap">
+          <h2 id="motivation-title" class="js-reveal">Motivation</h2>
+          <p class="project-copy js-reveal">
+            Perimeter monitoring needs a way to notice footsteps and vehicles
+            without relying only on cameras. A buried or planted ground sensor
+            can watch a path, a fence line, or an approach road and wake when
+            the ground moves.
+          </p>
+          <p class="project-copy js-reveal">
+            The same sensing problem appears in seismic monitoring, including
+            around geothermal sites, where small ground motion has to be
+            recorded cleanly over long periods. A low-power analog front end is
+            the hardware skill this project is meant to practice: keep the
+            signal, reject noise, and spend as little battery energy as
+            possible.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="design-title">
+        <div class="wrap">
+          <h2 id="design-title" class="js-reveal">Proposed design</h2>
+          <p class="project-note js-reveal">
+            Block-level plan only. No parts have been chosen, and no schematic
+            or layout exists yet.
+          </p>
+          <div class="subsystem-list">
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Sensor</p>
+              <h3>Geophone</h3>
+              <p>
+                The planned sensor is a geophone planted in or on the ground.
+                It would produce a small analog voltage from vertical ground
+                motion. The exact sensor type is still open.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Analog front end</p>
+              <h3>Low-noise amplification and filtering</h3>
+              <p>
+                The geophone signal would be amplified with a low-noise stage,
+                then filtered to keep the band of interest and to limit
+                aliasing before conversion. Gain, bandwidth, and filter order
+                are not chosen yet.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Conversion</p>
+              <h3>Analog-to-digital conversion</h3>
+              <p>
+                After filtering, the signal would be sampled by an
+                analog-to-digital converter. Resolution and sample rate remain
+                open. They will be set after the analog stages are simulated.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Board</p>
+              <h3>Dedicated analog PCB</h3>
+              <p>
+                The front end is planned as its own PCB, with attention to
+                grounding, shielding, and keeping digital noise away from the
+                geophone input. Layout has not started.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Power</p>
+              <h3>Battery power and sleep mode</h3>
+              <p>
+                The node would run from a battery. A low-power sleep mode is
+                planned so the analog and digital sections stay quiet until
+                motion or a timed wake requires a recording. Battery type and
+                sleep current are still open.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Recording</p>
+              <h3>Local capture for later review</h3>
+              <p>
+                Recordings would be stored so they can be compared with public
+                earthquake data and with controlled footstep and vehicle tests.
+                The storage method is not chosen yet.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" id="diagram" aria-labelledby="diagram-title">
+        <div class="wrap">
+          <h2 id="diagram-title" class="js-reveal">System block diagram</h2>
+          <p class="project-copy js-reveal">
+            Solid lines carry the analog or power path. Dashed lines carry
+            control and recorded data. This is a concept diagram, not a
+            schematic.
+          </p>
+          <div class="diagram-frame js-reveal">
+            <svg
+              class="diagram-wide"
+              viewBox="0 0 1120 520"
+              role="img"
+              aria-labelledby="vib-diagram-wide-title vib-diagram-wide-desc"
+            >
+              <title id="vib-diagram-wide-title">Ground vibration sensor block diagram</title>
+              <desc id="vib-diagram-wide-desc">
+                A geophone feeds a low-noise amplifier, filter, and analog-to-digital
+                converter. A controller records data and manages sleep. A battery
+                powers the board.
+              </desc>
+              <rect width="1120" height="520" fill="#f3f3f3" />
+              <g fill="#fff" stroke="#111" stroke-width="1.5">
+                <rect x="28" y="48" width="168" height="78" />
+                <rect x="236" y="48" width="188" height="78" />
+                <rect x="464" y="48" width="168" height="78" />
+                <rect x="672" y="48" width="168" height="78" />
+                <rect x="880" y="48" width="212" height="78" />
+                <rect x="236" y="250" width="188" height="78" />
+                <rect x="464" y="250" width="168" height="78" />
+                <rect x="672" y="250" width="168" height="78" />
+                <rect x="28" y="250" width="168" height="78" />
+              </g>
+              <g fill="#111" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="500">
+                <text x="112" y="82" text-anchor="middle">Geophone</text>
+                <text x="330" y="82" text-anchor="middle">Low-noise amp</text>
+                <text x="548" y="82" text-anchor="middle">Filter</text>
+                <text x="756" y="82" text-anchor="middle">ADC</text>
+                <text x="986" y="82" text-anchor="middle">Controller</text>
+                <text x="112" y="284" text-anchor="middle">Battery</text>
+                <text x="330" y="284" text-anchor="middle">Power rails</text>
+                <text x="548" y="284" text-anchor="middle">Sleep control</text>
+                <text x="756" y="284" text-anchor="middle">Recording</text>
+              </g>
+              <g fill="#3a3a3a" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12">
+                <text x="112" y="102" text-anchor="middle">Ground motion</text>
+                <text x="330" y="102" text-anchor="middle">Raise the signal</text>
+                <text x="548" y="102" text-anchor="middle">Band limit</text>
+                <text x="756" y="102" text-anchor="middle">Sample the signal</text>
+                <text x="986" y="102" text-anchor="middle">Wake, log, sleep</text>
+                <text x="112" y="304" text-anchor="middle">Field supply</text>
+                <text x="330" y="304" text-anchor="middle">Analog and digital</text>
+                <text x="548" y="304" text-anchor="middle">Low-power idle</text>
+                <text x="756" y="304" text-anchor="middle">Store for review</text>
+              </g>
+              <g fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#vib-arrow-wide)">
+                <path d="M196 87 H230" />
+                <path d="M424 87 H458" />
+                <path d="M632 87 H666" />
+                <path d="M840 87 H874" />
+                <path d="M196 289 H230" />
+                <path d="M330 250 V132" />
+                <path d="M424 289 H458" />
+              </g>
+              <g fill="none" stroke="#111" stroke-width="1.25" stroke-dasharray="5 4" marker-end="url(#vib-arrow-wide)">
+                <path d="M986 126 V289 H846" />
+                <path d="M672 289 H638" />
+              </g>
+              <defs>
+                <marker id="vib-arrow-wide" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#111" />
+                </marker>
+              </defs>
+              <text x="28" y="470" fill="#5c5c5c" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.6">SOLID: SIGNAL OR POWER · DASHED: CONTROL AND DATA · CONCEPT STAGE</text>
+            </svg>
+
+            <svg
+              class="diagram-narrow"
+              viewBox="0 0 360 980"
+              role="img"
+              aria-labelledby="vib-diagram-narrow-title vib-diagram-narrow-desc"
+            >
+              <title id="vib-diagram-narrow-title">Ground vibration sensor block diagram</title>
+              <desc id="vib-diagram-narrow-desc">
+                Vertical view of the geophone, analog front end, converter, controller, battery, and sleep path.
+              </desc>
+              <rect width="360" height="980" fill="#f3f3f3" />
+              <g fill="#fff" stroke="#111" stroke-width="1.5">
+                <rect x="36" y="24" width="288" height="70" />
+                <rect x="36" y="122" width="288" height="70" />
+                <rect x="36" y="220" width="288" height="70" />
+                <rect x="36" y="318" width="288" height="70" />
+                <rect x="36" y="416" width="288" height="70" />
+                <rect x="36" y="514" width="288" height="70" />
+                <rect x="36" y="612" width="288" height="70" />
+                <rect x="36" y="710" width="288" height="70" />
+                <rect x="36" y="808" width="288" height="70" />
+              </g>
+              <g fill="#111" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" text-anchor="middle">
+                <text x="180" y="54">Geophone</text>
+                <text x="180" y="152">Low-noise amplifier</text>
+                <text x="180" y="250">Filter</text>
+                <text x="180" y="348">Analog-to-digital converter</text>
+                <text x="180" y="446">Controller</text>
+                <text x="180" y="544">Recording</text>
+                <text x="180" y="642">Sleep control</text>
+                <text x="180" y="740">Power rails</text>
+                <text x="180" y="838">Battery</text>
+              </g>
+              <g fill="#3a3a3a" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">
+                <text x="180" y="74">Ground motion to voltage</text>
+                <text x="180" y="172">Raise the small signal</text>
+                <text x="180" y="270">Keep the band of interest</text>
+                <text x="180" y="368">Sample for recording</text>
+                <text x="180" y="466">Wake, log, and sleep</text>
+                <text x="180" y="564">Store for later review</text>
+                <text x="180" y="662">Low-power idle</text>
+                <text x="180" y="760">Analog and digital supplies</text>
+                <text x="180" y="858">Field power</text>
+              </g>
+              <g fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#vib-arrow-narrow)">
+                <path d="M180 94 V116" />
+                <path d="M180 192 V214" />
+                <path d="M180 290 V312" />
+                <path d="M180 388 V410" />
+                <path d="M180 486 V508" />
+                <path d="M180 808 V786" />
+                <path d="M180 710 V688" />
+              </g>
+              <g fill="none" stroke="#111" stroke-width="1.25" stroke-dasharray="5 4" marker-end="url(#vib-arrow-narrow)">
+                <path d="M180 584 V606" />
+                <path d="M180 682 V704" />
+              </g>
+              <defs>
+                <marker id="vib-arrow-narrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#111" />
+                </marker>
+              </defs>
+              <text x="36" y="930" fill="#5c5c5c" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.4">SOLID: SIGNAL · DASHED: POWER AND CONTROL</text>
+              <text x="36" y="952" fill="#5c5c5c" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.4">CONCEPT STAGE · NOTHING BUILT YET</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="plan-title">
+        <div class="wrap">
+          <h2 id="plan-title" class="js-reveal">Test plan</h2>
+          <p class="project-copy js-reveal">
+            Validation is planned, not started. The analog stages would be
+            simulated in LTspice before any board is built. After a prototype
+            exists, recordings would be compared with public earthquake data,
+            and nearby footsteps and vehicles would be used as detection tests.
+            Results below are pending.
+          </p>
+          <div class="table-wrap js-reveal">
+            <table class="data-table results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Check</th>
+                  <th scope="col">Result</th>
+                  <th scope="col">How it will be checked</th>
+                </tr>
+              </thead>
+              <tbody data-results-body>
+                <tr>
+                  <th scope="row" data-label="Check">LTspice analog-stage simulation</th>
+                  <td class="is-pending" data-label="Result">Pending</td>
+                  <td data-label="How it will be checked">Simulate gain, filter response, and noise before layout</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="plain-list js-reveal">
+            <li>Simulate the amplifier and filter in LTspice and review gain, bandwidth, and noise before layout.</li>
+            <li>After a prototype exists, record a window that can be compared with public earthquake data.</li>
+            <li>Walk a marked path near the sensor and review whether footsteps appear in the recording.</li>
+            <li>Record a passing vehicle at a stated distance and review the recording.</li>
+            <li>Measure battery current in sleep and while recording.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="next-title">
+        <div class="wrap">
+          <h2 id="next-title" class="js-reveal">Next steps and open questions</h2>
+          <p class="project-copy js-reveal">
+            The next work is to turn this concept into a detailed analog design:
+            choose the sensing band, sketch the front-end stages, and simulate
+            them before any parts are ordered.
+          </p>
+          <div class="open-list">
+            <article class="open-item js-reveal">
+              <h3>Geophone type</h3>
+              <p>The sensor family, natural frequency, and mounting method are not chosen.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>Analog targets</h3>
+              <p>Gain, bandwidth, noise goal, and filter shape are still open. Any later numbers will be labeled as design targets.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>Converter and recording</h3>
+              <p>ADC resolution, sample rate, and how recordings are stored are not chosen.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>Power and sleep</h3>
+              <p>Battery type, sleep current, and the wake method are still open.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>Field enclosure</h3>
+              <p>How the geophone and board will be planted, sealed, and powered outdoors is not decided.</p>
+            </article>
+          </div>
+          <div class="page-end-nav js-reveal">
+            <a class="project-back" href="../index.html#projects">
+              <span class="arrow" aria-hidden="true">←</span>
+              <span>Back to projects</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© <span data-year>2026</span> <span data-field="footer-name">Zaver</span></p>
+      </div>
+    </footer>
+
+    <script src="../data/site.js"></script>
+    <script src="../data/vibration-sensor.js"></script>
+    <script src="../js/project.js"></script>
+  </body>
+</html>
