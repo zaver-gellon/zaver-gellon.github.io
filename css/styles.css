@@ -497,6 +497,11 @@ a:visited {
     width: min(1120px, calc(100% - 1.5rem));
   }
 
+  .technical-drawing {
+    width: calc(100vw - 1.5rem);
+    margin-left: calc(50% - 50vw + 0.75rem);
+  }
+
   .nav-links {
     gap: 0.65rem;
   }
@@ -846,6 +851,120 @@ a:visited {
   line-height: 1.55;
 }
 
+.technical-drawing {
+  width: min(1600px, calc(100vw - 2 * clamp(1.25rem, 4vw, 3rem)));
+  margin-left: calc(50% - min(800px, 50vw - clamp(1.25rem, 4vw, 3rem)));
+}
+
+.drawing-open {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+.technical-drawing img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: none;
+  background: #fff;
+}
+
+.drawing-open:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+
+.drawing-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: #111;
+  color: #fff;
+}
+
+.drawing-viewer[hidden] {
+  display: none;
+}
+
+.drawing-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.7rem 0.85rem;
+  background: #000;
+  border-bottom: 1px solid #333;
+}
+
+.drawing-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.drawing-toolbar button,
+.drawing-toolbar a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #fff;
+  background: #000;
+  color: #fff;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.drawing-toolbar button:hover,
+.drawing-toolbar a:hover,
+.drawing-toolbar button:focus-visible,
+.drawing-toolbar a:focus-visible {
+  background: #fff;
+  color: #000;
+}
+
+.drawing-stage {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  background: #1a1a1a;
+}
+
+.drawing-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.drawing-stage img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  width: auto;
+  height: auto;
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+body.drawing-viewer-open {
+  overflow: hidden;
+}
+
 .project-photos {
   display: grid;
   grid-template-columns: 1fr;
@@ -966,7 +1085,8 @@ a:visited {
 
 @media print {
   .site-header,
-  .skip-link {
+  .skip-link,
+  .drawing-viewer {
     display: none;
   }
 

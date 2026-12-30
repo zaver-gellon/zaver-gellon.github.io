@@ -27,6 +27,7 @@
 
   setupHeader();
   setupMotion();
+  setupDrawingViewer();
   if (project) {
     renderLinks(project);
     renderPhotos(project.photos);
@@ -113,6 +114,294 @@
       link.appendChild(sr);
       li.appendChild(link);
       list.appendChild(li);
+    });
+  }
+
+  function setupDrawingViewer() {
+    var triggers = Array.prototype.slice.call(document.querySelectorAll("[data-drawing-open]"));
+    if (!triggers.length) return;
+
+    var viewer = element("div", "drawing-viewer");
+    viewer.hidden = true;
+    viewer.setAttribute("role", "dialog");
+    viewer.setAttribute("aria-modal", "true");
+    viewer.setAttribute("aria-label", "Technical drawing");
+    viewer.tabIndex = -1;
+
+    var toolbar = element("div", "drawing-toolbar");
+    var left = element("div", "drawing-toolbar-group");
+    var right = element("div", "drawing-toolbar-group");
+
+    var zoomOut = toolbarButton("Zoom out", "−");
+    var zoomIn = toolbarButton("Zoom in", "+");
+    var reset = toolbarButton("Fit drawing", "Fit");
+    var fullSize = element("a");
+    fullSize.textContent = "Full size";
+    fullSize.target = "_blank";
+    fullSize.rel = "noopener noreferrer";
+    var closeBtn = toolbarButton("Close drawing", "Close");
+
+    left.appendChild(zoomOut);
+    left.appendChild(zoomIn);
+    left.appendChild(reset);
+    right.appendChild(fullSize);
+    right.appendChild(closeBtn);
+    toolbar.appendChild(left);
+    toolbar.appendChild(right);
+
+    var stage = element("div", "drawing-stage");
+    var image = document.createElement("img");
+    image.alt = "";
+    image.draggable = false;
+    stage.appendChild(image);
+
+    viewer.appendChild(toolbar);
+    viewer.appendChild(stage);
+    document.body.appendChild(viewer);
+
+    var scale = 1;
+    var minScale = 0.2;
+    var maxScale = 6;
+    var tx = 0;
+    var ty = 0;
+    var pointers = {};
+    var lastPan = null;
+    var pinchStart = null;
+    var lastTrigger = null;
+    var moved = false;
+
+    function toolbarButton(label, text) {
+      var button = element("button");
+      button.type = "button";
+      button.setAttribute("aria-label", label);
+      button.textContent = text;
+      return button;
+    }
+
+    function applyTransform() {
+      image.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+    }
+
+    function fitImage() {
+      var stageBox = stage.getBoundingClientRect();
+      var naturalW = image.naturalWidth || 3200;
+      var naturalH = image.naturalHeight || 2000;
+      var fit = Math.min(stageBox.width / naturalW, stageBox.height / naturalH);
+      minScale = Math.max(fit * 0.5, 0.05);
+      scale = fit;
+      tx = (stageBox.width - naturalW * scale) / 2;
+      ty = (stageBox.height - naturalH * scale) / 2;
+      applyTransform();
+    }
+
+    function zoomAt(nextScale, clientX, clientY) {
+      var stageBox = stage.getBoundingClientRect();
+      var x = clientX - stageBox.left;
+      var y = clientY - stageBox.top;
+      var clamped = Math.min(maxScale, Math.max(minScale, nextScale));
+      var ratio = clamped / scale;
+      tx = x - (x - tx) * ratio;
+      ty = y - (y - ty) * ratio;
+      scale = clamped;
+      applyTransform();
+    }
+
+    function zoomBy(factor) {
+      var stageBox = stage.getBoundingClientRect();
+      zoomAt(scale * factor, stageBox.left + stageBox.width / 2, stageBox.top + stageBox.height / 2);
+    }
+
+    function openViewer(trigger) {
+      var source = trigger.querySelector("img");
+      lastTrigger = trigger;
+      image.src = trigger.getAttribute("href");
+      image.alt = source ? source.alt : "Technical drawing";
+      fullSize.href = trigger.getAttribute("href");
+      viewer.hidden = false;
+      document.body.classList.add("drawing-viewer-open");
+      if (image.complete && image.naturalWidth) fitImage();
+      else image.onload = fitImage;
+      closeBtn.focus();
+    }
+
+    function closeViewer() {
+      viewer.hidden = true;
+      document.body.classList.remove("drawing-viewer-open");
+      pointers = {};
+      lastPan = null;
+      pinchStart = null;
+      stage.classList.remove("is-dragging");
+      if (lastTrigger) lastTrigger.focus();
+    }
+
+    function pointerCount() {
+      return Object.keys(pointers).length;
+    }
+
+    function pointerList() {
+      return Object.keys(pointers).map(function (id) {
+        return pointers[id];
+      });
+    }
+
+    function distance(a, b) {
+      var dx = a.x - b.x;
+      var dy = a.y - b.y;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    function midpoint(a, b) {
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    }
+
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener("click", function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        event.preventDefault();
+        openViewer(trigger);
+      });
+    });
+
+    zoomIn.addEventListener("click", function () {
+      zoomBy(1.25);
+    });
+    zoomOut.addEventListener("click", function () {
+      zoomBy(0.8);
+    });
+    reset.addEventListener("click", fitImage);
+    closeBtn.addEventListener("click", closeViewer);
+
+    viewer.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeViewer();
+        return;
+      }
+      if (event.key === "+" || event.key === "=") {
+        event.preventDefault();
+        zoomBy(1.25);
+      } else if (event.key === "-" || event.key === "_") {
+        event.preventDefault();
+        zoomBy(0.8);
+      } else if (event.key === "0") {
+        event.preventDefault();
+        fitImage();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        tx += 48;
+        applyTransform();
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        tx -= 48;
+        applyTransform();
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        ty += 48;
+        applyTransform();
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        ty -= 48;
+        applyTransform();
+      } else if (event.key === "Tab") {
+        var focusable = [zoomOut, zoomIn, reset, fullSize, closeBtn];
+        var index = focusable.indexOf(document.activeElement);
+        if (event.shiftKey) {
+          if (index <= 0) {
+            event.preventDefault();
+            closeBtn.focus();
+          }
+        } else if (index === focusable.length - 1) {
+          event.preventDefault();
+          zoomOut.focus();
+        }
+      }
+    });
+
+    stage.addEventListener("wheel", function (event) {
+      event.preventDefault();
+      var factor = event.deltaY < 0 ? 1.12 : 0.89;
+      zoomAt(scale * factor, event.clientX, event.clientY);
+    }, { passive: false });
+
+    stage.addEventListener("pointerdown", function (event) {
+      stage.setPointerCapture(event.pointerId);
+      pointers[event.pointerId] = { x: event.clientX, y: event.clientY };
+      moved = false;
+      if (pointerCount() === 1) {
+        lastPan = { x: event.clientX, y: event.clientY };
+        pinchStart = null;
+        stage.classList.add("is-dragging");
+      } else if (pointerCount() === 2) {
+        var pair = pointerList();
+        pinchStart = {
+          distance: distance(pair[0], pair[1]),
+          scale: scale,
+          mid: midpoint(pair[0], pair[1]),
+        };
+        lastPan = null;
+      }
+    });
+
+    stage.addEventListener("pointermove", function (event) {
+      if (!pointers[event.pointerId]) return;
+      pointers[event.pointerId] = { x: event.clientX, y: event.clientY };
+
+      if (pointerCount() === 2 && pinchStart) {
+        var pair = pointerList();
+        var nextDistance = distance(pair[0], pair[1]);
+        if (pinchStart.distance > 0) {
+          var mid = midpoint(pair[0], pair[1]);
+          zoomAt(pinchStart.scale * (nextDistance / pinchStart.distance), mid.x, mid.y);
+          tx += mid.x - pinchStart.mid.x;
+          ty += mid.y - pinchStart.mid.y;
+          pinchStart.mid = mid;
+          applyTransform();
+        }
+        moved = true;
+        return;
+      }
+
+      if (pointerCount() === 1 && lastPan) {
+        var dx = event.clientX - lastPan.x;
+        var dy = event.clientY - lastPan.y;
+        if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
+        tx += dx;
+        ty += dy;
+        lastPan = { x: event.clientX, y: event.clientY };
+        applyTransform();
+      }
+    });
+
+    function endPointer(event) {
+      delete pointers[event.pointerId];
+      if (pointerCount() < 2) pinchStart = null;
+      if (pointerCount() === 1) {
+        var remaining = pointerList()[0];
+        lastPan = { x: remaining.x, y: remaining.y };
+      } else {
+        lastPan = null;
+        stage.classList.remove("is-dragging");
+      }
+    }
+
+    stage.addEventListener("pointerup", endPointer);
+    stage.addEventListener("pointercancel", endPointer);
+
+    stage.addEventListener("dblclick", function (event) {
+      if (moved) return;
+      var stageBox = stage.getBoundingClientRect();
+      var fit = Math.min(
+        stageBox.width / (image.naturalWidth || 3200),
+        stageBox.height / (image.naturalHeight || 2000)
+      );
+      if (scale > fit * 1.2) fitImage();
+      else zoomAt(Math.min(maxScale, fit * 2.4), event.clientX, event.clientY);
+    });
+
+    window.addEventListener("resize", function () {
+      if (!viewer.hidden) fitImage();
     });
   }
 
