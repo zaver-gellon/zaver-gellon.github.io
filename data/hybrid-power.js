@@ -1,11 +1,7 @@
-// Hybrid LiPo + supercapacitor project page.
-// Leave a field empty until the real file or link exists. Empty fields stay hidden.
 window.HYBRID_POWER = {
   github: "",
   video: "",
-  photos: [
-    // { src: "../images/hybrid-board.jpg", alt: "Assembled converter board", caption: "Rev A converter board" },
-  ],
+  photos: [],
   results: [
     {
       metric: "Minimum bus voltage during a sprint",

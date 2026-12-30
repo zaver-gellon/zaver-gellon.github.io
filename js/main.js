@@ -20,7 +20,7 @@
   }
 
   if (!site || !Array.isArray(projects)) {
-    showError("Site data failed to load. Check data/site.js and data/projects.js.");
+    showError("Site data failed to load.");
     return;
   }
 
@@ -112,7 +112,7 @@
 
     if (items.length === 0) {
       var empty = element("p", "empty-projects");
-      empty.textContent = "No projects yet. Add one in data/projects.js.";
+      empty.textContent = "No projects yet.";
       grid.appendChild(empty);
       return;
     }
@@ -144,28 +144,6 @@
       var description = element("p", "project-description");
       description.textContent = project.description || "";
 
-      var link = element("a", "project-link");
-      var destination = project.href || project.github || "https://github.com/zaver-gellon";
-      link.href = destination;
-      var external = /^https?:\/\//i.test(destination);
-      if (external) {
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-      }
-      var linkText = element("span");
-      linkText.textContent = project.linkLabel || (project.href ? "View project" : "GitHub");
-      var linkArrow = element("span", "arrow");
-      linkArrow.setAttribute("aria-hidden", "true");
-      linkArrow.textContent = "\u2192";
-      var linkSr = element("span", "sr-only");
-      linkSr.textContent =
-        " for " +
-        (project.title || "this project") +
-        (external ? " (opens in a new tab)" : "");
-      link.appendChild(linkText);
-      link.appendChild(linkArrow);
-      link.appendChild(linkSr);
-
       if (!reduceMotion) {
         card.style.transitionDelay = Math.min(index, 8) * 90 + "ms";
       }
@@ -174,7 +152,32 @@
       card.appendChild(indexLabel);
       card.appendChild(title);
       card.appendChild(description);
-      card.appendChild(link);
+
+      var destination = project.href || project.github;
+      if (destination) {
+        var link = element("a", "project-link");
+        link.href = destination;
+        var external = /^https?:\/\//i.test(destination);
+        if (external) {
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+        }
+        var linkText = element("span");
+        linkText.textContent = project.linkLabel || (project.href ? "View project" : "GitHub");
+        var linkArrow = element("span", "arrow");
+        linkArrow.setAttribute("aria-hidden", "true");
+        linkArrow.textContent = "\u2192";
+        var linkSr = element("span", "sr-only");
+        linkSr.textContent =
+          " for " +
+          (project.title || "this project") +
+          (external ? " (opens in a new tab)" : "");
+        link.appendChild(linkText);
+        link.appendChild(linkArrow);
+        link.appendChild(linkSr);
+        card.appendChild(link);
+      }
+
       grid.appendChild(card);
     });
   }

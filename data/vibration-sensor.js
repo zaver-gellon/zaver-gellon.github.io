@@ -1,11 +1,7 @@
-// Low-power ground vibration sensor project page.
-// Leave a field empty until the real file or link exists. Empty fields stay hidden.
 window.PROJECT_PAGE = {
   github: "",
   video: "",
-  photos: [
-    // { src: "../images/vibration-board.jpg", alt: "Assembled analog board", caption: "Analog front-end board" },
-  ],
+  photos: [],
   results: [
     {
       metric: "LTspice analog-stage simulation",
