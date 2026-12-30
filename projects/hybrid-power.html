@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Hybrid LiPo and supercapacitor power system for an interceptor drone. Design-phase hardware project by Zaver Gellon."
+    />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Hybrid LiPo + Supercapacitor Power System — Zaver</title>
+    <link rel="icon" href="../images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body class="project-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../index.html">Zaver</a>
+        <nav aria-label="Primary">
+          <ul class="nav-links">
+            <li><a href="../index.html#about">About</a></li>
+            <li><a href="../index.html#projects">Projects</a></li>
+            <li><a href="../index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="project-title">
+        <div class="wrap">
+          <a class="project-back js-reveal" href="../index.html#projects">
+            <span class="arrow" aria-hidden="true">←</span>
+            <span>Projects</span>
+          </a>
+          <p class="project-kicker js-reveal">Project 02 · Hardware</p>
+          <h1 id="project-title" class="project-hero-title js-reveal">
+            Hybrid LiPo + Supercapacitor Power System
+          </h1>
+          <p class="project-lead js-reveal">
+            A planned power-electronics add-on for a 4S interceptor drone. The LiPo
+            would supply cruise. A supercapacitor bank would cover the sprint, so
+            the battery sees a smaller current spike.
+          </p>
+          <div class="status-row js-reveal">
+            <span class="status-pill">In progress</span>
+            <span class="status-pill">Design phase</span>
+            <span class="status-pill">Target early 2027</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="summary-title">
+        <div class="wrap">
+          <h2 id="summary-title" class="js-reveal">Summary and status</h2>
+          <p class="project-copy js-reveal">
+            As of December 30, 2026, this project is in the design phase. The
+            architecture, draft requirements, parts selection, and first-pass
+            calculations are written down. No hardware has been built, and no
+            bench or flight tests have been run.
+          </p>
+          <p class="project-copy js-reveal">
+            The host aircraft is a Holybro X500 v2 interceptor with a 4S LiPo,
+            Pixhawk 6C, Jetson, and Intel RealSense. This page covers only the
+            hybrid power system. Success will be judged by measurement: voltage
+            sag, battery temperature, and time to top speed, with and without the
+            system, weighed against the added mass.
+          </p>
+          <p class="project-copy js-reveal">
+            My focus is hardware design, assembly, and testing. Firmware is
+            developed using AI assistance.
+          </p>
+          <ul class="project-resources js-reveal" data-project-links hidden></ul>
+          <div class="project-photos js-reveal" data-project-photos hidden></div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="problem-title">
+        <div class="wrap">
+          <h2 id="problem-title" class="js-reveal">Problem and motivation</h2>
+          <p class="project-copy js-reveal">
+            An interceptor cruises most of the time, then needs a short burst of
+            high power for the chase. Batteries handle bursts poorly: voltage
+            sags, the pack heats up, and it wears faster. Supercapacitors store
+            little energy, but they can deliver current quickly.
+          </p>
+          <p class="project-copy js-reveal">
+            The planned split is simple. The 4S LiPo supplies steady cruise
+            power. A supercapacitor bank supplies the sprint. A bidirectional
+            DC-DC converter moves energy either way. When the Jetson spots a
+            target, the planned energy manager pre-charges the bank so sprint
+            power is ready without hammering the battery.
+          </p>
+          <p class="project-copy js-reveal">
+            The earlier idea was a standalone LiPo battery-management board. That
+            concept was dropped. Cell monitoring and hardware cutoffs stay as
+            part of this hybrid system. The packs remain sealed commercial
+            units. The engineering is in the electronics around them.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="specs-title">
+        <div class="wrap">
+          <h2 id="specs-title" class="js-reveal">Key design specifications</h2>
+          <p class="project-note js-reveal">
+            Values below are design targets from the current plan, not measured
+            results.
+          </p>
+          <div class="spec-grid">
+            <article class="spec-item js-reveal">
+              <p class="spec-label">Battery</p>
+              <p class="spec-value">4S LiPo, 14.8 V nominal</p>
+              <p class="spec-detail">About 11 to 16.8 V on the bus. Planned pack: Tattu 5200 mAh 35C.</p>
+            </article>
+            <article class="spec-item js-reveal">
+              <p class="spec-label">Supercap bank</p>
+              <p class="spec-value">3 × 50 F in series</p>
+              <p class="spec-detail">Maxwell BCAP0050, 8.1 V maximum, 16.7 F bank. Optional 3S2P test is still open.</p>
+            </article>
+            <article class="spec-item js-reveal">
+              <p class="spec-label">Converter</p>
+              <p class="spec-value">Synchronous half-bridge</p>
+              <p class="spec-detail">Bidirectional, about 300 kHz, 4.7 µH inductor, about 25 A on the bank side.</p>
+            </article>
+            <article class="spec-item js-reveal">
+              <p class="spec-label">Usable bank energy</p>
+              <p class="spec-value">About 410 J</p>
+              <p class="spec-detail">Calculation for 3S1P discharged to half voltage. About 150 W for 2.7 seconds.</p>
+            </article>
+            <article class="spec-item js-reveal">
+              <p class="spec-label">Controller</p>
+              <p class="spec-value">STM32G431CBT6</p>
+              <p class="spec-detail">Hardware PWM with dead time. Sensing on I2C. Logs planned on microSD.</p>
+            </article>
+            <article class="spec-item js-reveal">
+              <p class="spec-label">Board</p>
+              <p class="spec-value">4 layers, 2 oz outer copper</p>
+              <p class="spec-detail">Planned for the high-current paths. Layout has not started.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" id="diagram" aria-labelledby="diagram-title">
+        <div class="wrap">
+          <h2 id="diagram-title" class="js-reveal">System block diagram</h2>
+          <p class="project-copy js-reveal">
+            Solid lines carry power. Dashed lines carry signals. The LiPo monitor
+            and cutoff switches are planned to protect the pack in hardware, so a
+            software fault cannot leave the pack unprotected.
+          </p>
+          <div class="diagram-frame js-reveal">
+            <svg
+              class="diagram-wide"
+              viewBox="0 0 1120 640"
+              role="img"
+              aria-labelledby="diagram-wide-title diagram-wide-desc"
+            >
+              <title id="diagram-wide-title">Hybrid power system block diagram</title>
+              <desc id="diagram-wide-desc">
+                Power flows from the 4S LiPo through protection and the LiPo monitor
+                onto the drone bus. A bidirectional converter connects the bus to
+                the supercapacitor bank. The microcontroller reads sensors and the
+                target-spotted signal.
+              </desc>
+              <rect width="1120" height="640" fill="#f3f3f3" />
+              <g fill="#fff" stroke="#111" stroke-width="1.5">
+                <rect x="28" y="36" width="168" height="78" />
+                <rect x="236" y="36" width="168" height="78" />
+                <rect x="444" y="36" width="188" height="78" />
+                <rect x="672" y="36" width="168" height="78" />
+                <rect x="880" y="36" width="212" height="78" />
+                <rect x="236" y="250" width="168" height="78" />
+                <rect x="444" y="250" width="188" height="78" />
+                <rect x="672" y="250" width="168" height="78" />
+                <rect x="880" y="250" width="212" height="78" />
+                <rect x="28" y="464" width="168" height="78" />
+                <rect x="236" y="464" width="168" height="78" />
+                <rect x="444" y="464" width="188" height="78" />
+                <rect x="672" y="464" width="168" height="78" />
+              </g>
+              <g fill="#111" font-family="Inter, Helvetica, Arial, sans-serif" font-size="15" font-weight="500">
+                <text x="112" y="70" text-anchor="middle">4S LiPo</text>
+                <text x="320" y="70" text-anchor="middle">Fuse and polarity</text>
+                <text x="538" y="70" text-anchor="middle">BQ76920 and cutoff</text>
+                <text x="756" y="70" text-anchor="middle">Power bus</text>
+                <text x="986" y="70" text-anchor="middle">ESCs, motors, 5 V</text>
+                <text x="320" y="284" text-anchor="middle">Bus INA226</text>
+                <text x="538" y="284" text-anchor="middle">Half-bridge</text>
+                <text x="756" y="284" text-anchor="middle">Bank INA226</text>
+                <text x="986" y="284" text-anchor="middle">Supercap bank</text>
+                <text x="112" y="498" text-anchor="middle">Jetson</text>
+                <text x="320" y="498" text-anchor="middle">STM32G431</text>
+                <text x="538" y="498" text-anchor="middle">UCC27211A</text>
+                <text x="756" y="498" text-anchor="middle">microSD logs</text>
+              </g>
+              <g fill="#3a3a3a" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12">
+                <text x="112" y="90" text-anchor="middle">14.8 V nominal</text>
+                <text x="320" y="90" text-anchor="middle">Pack and bank fuses</text>
+                <text x="538" y="90" text-anchor="middle">Hardware OV / UV / OC</text>
+                <text x="756" y="90" text-anchor="middle">11 to 16.8 V</text>
+                <text x="986" y="90" text-anchor="middle">X500 power path</text>
+                <text x="320" y="304" text-anchor="middle">Bus V and I</text>
+                <text x="538" y="304" text-anchor="middle">Buck and boost</text>
+                <text x="756" y="304" text-anchor="middle">Bank V and I</text>
+                <text x="986" y="304" text-anchor="middle">3 × 50 F, 8.1 V max</text>
+                <text x="112" y="518" text-anchor="middle">Target spotted</text>
+                <text x="320" y="518" text-anchor="middle">PWM, I2C, states</text>
+                <text x="538" y="518" text-anchor="middle">Gate driver</text>
+                <text x="756" y="518" text-anchor="middle">Flight and bench logs</text>
+              </g>
+              <g fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arrow-wide)">
+                <path d="M196 75 H230" />
+                <path d="M404 75 H438" />
+                <path d="M632 75 H666" />
+                <path d="M840 75 H874" />
+                <path d="M756 114 V188 H320 V244" />
+                <path d="M404 289 H438" />
+                <path d="M632 289 H666" />
+                <path d="M840 289 H874" />
+              </g>
+              <g fill="none" stroke="#111" stroke-width="1.25" stroke-dasharray="5 4" marker-end="url(#arrow-wide)">
+                <path d="M196 503 H230" />
+                <path d="M404 503 H438" />
+                <path d="M538 464 V334" />
+                <path d="M320 464 V400 H420 V180 H538 V114" />
+                <path d="M320 464 V334" />
+                <path d="M320 400 H756 V334" />
+                <path d="M404 503 V430 H756 V464" />
+              </g>
+              <defs>
+                <marker id="arrow-wide" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#111" />
+                </marker>
+              </defs>
+              <text x="28" y="612" fill="#5c5c5c" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.6">SOLID: POWER · DASHED: SIGNALS · DESIGN PHASE</text>
+            </svg>
+
+            <svg
+              class="diagram-narrow"
+              viewBox="0 0 360 980"
+              role="img"
+              aria-labelledby="diagram-narrow-title diagram-narrow-desc"
+            >
+              <title id="diagram-narrow-title">Hybrid power system block diagram</title>
+              <desc id="diagram-narrow-desc">
+                Vertical view of the same power path, converter, bank, and control signals.
+              </desc>
+              <rect width="360" height="980" fill="#f3f3f3" />
+              <g fill="#fff" stroke="#111" stroke-width="1.5">
+                <rect x="36" y="24" width="288" height="70" />
+                <rect x="36" y="122" width="288" height="70" />
+                <rect x="36" y="220" width="288" height="70" />
+                <rect x="36" y="318" width="288" height="70" />
+                <rect x="36" y="416" width="288" height="70" />
+                <rect x="36" y="514" width="288" height="70" />
+                <rect x="36" y="612" width="288" height="70" />
+                <rect x="36" y="710" width="288" height="70" />
+                <rect x="36" y="808" width="288" height="70" />
+              </g>
+              <g fill="#111" font-family="Inter, Helvetica, Arial, sans-serif" font-size="16" font-weight="500" text-anchor="middle">
+                <text x="180" y="54">4S LiPo · 14.8 V</text>
+                <text x="180" y="152">Fuse and reverse polarity</text>
+                <text x="180" y="250">BQ76920 and cutoff FETs</text>
+                <text x="180" y="348">Power bus · 11 to 16.8 V</text>
+                <text x="180" y="446">Bus INA226 and shunt</text>
+                <text x="180" y="544">Half-bridge and 4.7 µH</text>
+                <text x="180" y="642">Bank INA226 and shunt</text>
+                <text x="180" y="740">Supercap bank · 3S 8.1 V</text>
+                <text x="180" y="838">STM32, driver, Jetson, logs</text>
+              </g>
+              <g fill="#3a3a3a" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" text-anchor="middle">
+                <text x="180" y="74">Cruise energy store</text>
+                <text x="180" y="172">Pack fuse, bank fuse</text>
+                <text x="180" y="270">Hardware cell protection</text>
+                <text x="180" y="368">ESCs, motors, 5 V rail</text>
+                <text x="180" y="466">Bus voltage and current</text>
+                <text x="180" y="564">Charge and discharge</text>
+                <text x="180" y="662">Bank voltage and current</text>
+                <text x="180" y="760">Sprint energy, balanced</text>
+                <text x="180" y="858">PWM, I2C, target spotted</text>
+              </g>
+              <g fill="none" stroke="#111" stroke-width="1.5" marker-end="url(#arrow-narrow)">
+                <path d="M180 94 V116" />
+                <path d="M180 192 V214" />
+                <path d="M180 290 V312" />
+                <path d="M180 388 V410" />
+                <path d="M180 486 V508" />
+                <path d="M180 584 V606" />
+                <path d="M180 682 V704" />
+              </g>
+              <path d="M180 780 V802" fill="none" stroke="#111" stroke-width="1.25" stroke-dasharray="5 4" />
+              <defs>
+                <marker id="arrow-narrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0 0 L10 5 L0 10 z" fill="#111" />
+                </marker>
+              </defs>
+              <text x="36" y="930" fill="#5c5c5c" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.4">SOLID: POWER · DASHED: CONTROL</text>
+              <text x="36" y="952" fill="#5c5c5c" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" letter-spacing="1.4">DESIGN PHASE · NOTHING BUILT YET</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="operation-title">
+        <div class="wrap">
+          <h2 id="operation-title" class="js-reveal">Cruise, pre-charge, sprint, recovery</h2>
+          <p class="project-copy js-reveal">
+            These four states are the planned concept of operation. The hardware
+            has to make each state possible and safe. Timing and current limits
+            will be set in firmware.
+          </p>
+          <div class="phase-grid">
+            <article class="phase-card js-reveal">
+              <p class="phase-index">01 · Cruise</p>
+              <h3>LiPo feeds the bus</h3>
+              <p>
+                The drone flies normally. The LiPo supplies the ESCs through the
+                cutoff switches. The converter stays idle, or holds the bank at a
+                standby voltage.
+              </p>
+            </article>
+            <article class="phase-card js-reveal">
+              <p class="phase-index">02 · Pre-charge</p>
+              <h3>Bus charges the bank</h3>
+              <p>
+                After a target-spotted signal, the converter runs in buck mode
+                and charges the bank at a controlled current, so sprint power is
+                ready before the chase.
+              </p>
+            </article>
+            <article class="phase-card js-reveal">
+              <p class="phase-index">03 · Sprint</p>
+              <h3>Bank supports the bus</h3>
+              <p>
+                The converter runs in boost mode and discharges the bank onto
+                the bus. The LiPo should see a smaller current spike and less
+                voltage sag.
+              </p>
+            </article>
+            <article class="phase-card js-reveal">
+              <p class="phase-index">04 · Recovery</p>
+              <h3>Bank refills slowly</h3>
+              <p>
+                After the chase, the bank is partly empty. The planned recovery
+                is a slow recharge from the bus while the drone cruises, then a
+                return to the cruise state.
+              </p>
+            </article>
+          </div>
+          <p class="project-note js-reveal">
+            In every state, the LiPo monitor is planned to keep watching the
+            cells and to open the cutoff switches on its own if a cell leaves
+            the allowed range.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="req-title">
+        <div class="wrap">
+          <h2 id="req-title" class="js-reveal">Requirements</h2>
+          <p class="project-note js-reveal">
+            Draft requirements. Thresholds marked as starting values still need
+            to be checked against the datasheets.
+          </p>
+          <div class="table-wrap js-reveal">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Requirement</th>
+                  <th scope="col">Verification</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">FR-1</th>
+                  <td>Supply the drone from a 4S LiPo during cruise.</td>
+                  <td>Inspection, flight test</td>
+                </tr>
+                <tr>
+                  <th scope="row">FR-2</th>
+                  <td>Move energy from the bus into the bank and from the bank back onto the bus.</td>
+                  <td>Bench test, both directions</td>
+                </tr>
+                <tr>
+                  <th scope="row">FR-3</th>
+                  <td>Pre-charge the bank when the Jetson spots a target.</td>
+                  <td>Bench or flight test with the signal</td>
+                </tr>
+                <tr>
+                  <th scope="row">FR-4</th>
+                  <td>During a sprint, discharge the bank so the LiPo sees a smaller current spike.</td>
+                  <td>Bench and flight comparison</td>
+                </tr>
+                <tr>
+                  <th scope="row">FR-5</th>
+                  <td>Balance the supercapacitor cells.</td>
+                  <td>Bench measurement of cell voltages</td>
+                </tr>
+                <tr>
+                  <th scope="row">FR-6</th>
+                  <td>Monitor LiPo cells individually and provide protection cutoffs.</td>
+                  <td>Protection trip tests</td>
+                </tr>
+                <tr>
+                  <th scope="row">FR-7</th>
+                  <td>Trip over-voltage, under-voltage, over-current, and short-circuit protection in hardware.</td>
+                  <td>Protection trip tests</td>
+                </tr>
+                <tr>
+                  <th scope="row">FR-8</th>
+                  <td>Log voltage, current, temperature, and state.</td>
+                  <td>Inspection of logs</td>
+                </tr>
+                <tr>
+                  <th scope="row">FR-9</th>
+                  <td>Integrate into the X500 4S power path.</td>
+                  <td>Props-off and tethered tests</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap js-reveal">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Protection</th>
+                  <th scope="col">Starting value</th>
+                  <th scope="col">Why</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">LiPo over-voltage, per cell</th>
+                  <td>4.25 V</td>
+                  <td>Margin above a 4.20 V full charge</td>
+                </tr>
+                <tr>
+                  <th scope="row">LiPo under-voltage, per cell</th>
+                  <td>3.0 V, warning at 3.3 V</td>
+                  <td>Protect the cell and land early</td>
+                </tr>
+                <tr>
+                  <th scope="row">Supercap voltage, per cell</th>
+                  <td>2.7 V absolute max, run at 2.5 V or below</td>
+                  <td>Cell rating, with margin for life</td>
+                </tr>
+                <tr>
+                  <th scope="row">Bank current limit</th>
+                  <td>25 A bank side to start</td>
+                  <td>Converter and inductor design current</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="hardware-title">
+        <div class="wrap">
+          <h2 id="hardware-title" class="js-reveal">Hardware subsystems</h2>
+          <p class="project-copy js-reveal">
+            Each block below is a planned part of the design, with the reason
+            that part was chosen. Schematic capture and layout have not started.
+          </p>
+          <div class="subsystem-list">
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Pack and connectors</p>
+              <h3>4S LiPo with XT60 and balance leads</h3>
+              <p>
+                The flight pack stores cruise energy. The main XT60 carries high
+                current. The balance connector exposes each cell so the monitor
+                can read every cell. Board-mount connectors are planned as Amass
+                XT60PW-M.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Input protection</p>
+              <h3>Fuses first, reverse polarity still open</h3>
+              <p>
+                A LiPo can dump hundreds of amps into a short, so the pack path
+                and the bank path are both planned to be fused. TVS diodes can
+                clamp spikes. They do not by themselves block a reversed
+                battery. The reverse-polarity method is still an open choice.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">LiPo monitor</p>
+              <h3>TI BQ76920 with cutoff MOSFETs</h3>
+              <p>
+                The BQ76920 covers 3 to 5 cells, so it fits a 4S pack. It
+                measures cell voltage, pack current, and temperature, and it can
+                trip over-voltage, under-voltage, over-current, and short-circuit
+                protection in hardware. Infineon BSC014N06NS MOSFETs are the
+                planned cutoff switches.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Power stage</p>
+              <h3>Synchronous half-bridge and 4.7 µH inductor</h3>
+              <p>
+                Two BSC014N06NS MOSFETs, 60 V and 1.45 mΩ, form the half-bridge.
+                The 60 V rating leaves margin above a 16.8 V bus plus switching
+                spikes. The Coilcraft XAL1510-472MED is 4.7 µH with a 39 A
+                saturation current, above the planned 25 A bank-side current
+                plus ripple.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Gate drive</p>
+              <h3>TI UCC27211A</h3>
+              <p>
+                The MCU cannot charge the MOSFET gates fast enough, and the
+                high-side source rides on the switch node. The UCC27211A is a
+                half-bridge driver with 3.7 A source and 4.5 A sink current and
+                an internal bootstrap diode. It was chosen after other candidate
+                drivers were unavailable.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Sensing</p>
+              <h3>INA226 monitors, 1 mΩ shunts, NTC thermistors</h3>
+              <p>
+                Two INA226 devices read bus-side and bank-side voltage and
+                current over I2C. A 1 mΩ shunt drops 25 mV at 25 A, inside the
+                INA226 ±81.92 mV range. Murata 10 kΩ NTC sensors watch pack and
+                converter temperature. Bank cell taps go to the MCU ADC through
+                dividers.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Energy store</p>
+              <h3>Three Maxwell BCAP0050 cells, statically balanced</h3>
+              <p>
+                Three 2.7 V cells in series keep the bank below the 4S bus, so
+                one half-bridge can buck to charge and boost to discharge.
+                Static balance resistors are the first balancing method. An
+                active balancer can wait for a later board revision.
+              </p>
+            </article>
+            <article class="subsystem js-reveal">
+              <p class="subsystem-kicker">Control and logging</p>
+              <h3>STM32G431, SWD header, microSD</h3>
+              <p>
+                The STM32G431 has hardware PWM with dead time, which the
+                half-bridge needs. A Nucleo board and ST-LINK are planned for
+                firmware bring-up and flashing. A JAE microSD socket is planned
+                so bench and flight logs can be copied off the aircraft.
+              </p>
+            </article>
+          </div>
+          <p class="project-note js-reveal">
+            A TI LM5170-Q1 two-phase bidirectional controller was considered. It
+            needs less firmware, but it is a 48-pin exposed-pad part that is
+            hard to hand solder and needs four power FETs, so the discrete
+            half-bridge stayed in the plan.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="calc-title">
+        <div class="wrap">
+          <h2 id="calc-title" class="js-reveal">Key design calculations</h2>
+          <p class="project-note js-reveal">
+            These are design calculations from datasheet values and the current
+            plan. They are not bench measurements.
+          </p>
+          <ul class="calc-list js-reveal">
+            <li>
+              Series capacitance of three 50 F cells:
+              <span class="equation">C_bank = 50 / 3 = 16.7 F</span>
+            </li>
+            <li>
+              Energy stored at 8.1 V:
+              <span class="equation">E = ½ × 16.7 × 8.1² = 547 J</span>
+            </li>
+            <li>
+              Usable energy down to half voltage, 4.05 V:
+              <span class="equation">E_usable = ½ × 16.7 × (8.1² − 4.05²) = 410 J</span>
+            </li>
+            <li>
+              If the bank is charged only to 7.5 V and discharged to 3.75 V, usable
+              energy falls to about 352 J. At 150 W, 410 J lasts about 2.7 seconds.
+            </li>
+            <li>
+              Buck duty cycle while charging, with a 14.8 V bus and a 7.5 V bank:
+              <span class="equation">D = V_bank / V_bus = 7.5 / 14.8 = 0.51</span>
+            </li>
+            <li>
+              Boost duty cycle while discharging at the same voltages:
+              <span class="equation">D = 1 − V_bank / V_bus = 0.49</span>
+              As the bank falls to 4.05 V, the boost ratio grows and D rises to about 0.73.
+            </li>
+            <li>
+              Inductor ripple at 300 kHz and 4.7 µH is about 2.6 A peak-to-peak
+              at 14.8 V bus and 7.5 V bank, and at most about 2.9 A across the
+              working range. At 25 A average, peak current is about 26.5 A, below
+              the inductor’s 39 A saturation current.
+            </li>
+            <li>
+              The 1 mΩ shunt drops 25 mV and dissipates 0.625 W at 25 A, inside
+              the INA226 range.
+            </li>
+            <li>
+              Bank ESR is 3 × 16 mΩ = 48 mΩ. At 25 A the bank itself drops about
+              1.2 V, which is why sprint current and cell ESR matter.
+            </li>
+            <li>
+              A starting IPC-2221 estimate for 25 A on 2 oz outer copper, with a
+              20 °C rise, is about 8.4 mm of trace width. Wide copper pours are
+              planned. The motor path carries more than 25 A and will need a
+              separate check.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="tradeoff-title">
+        <div class="wrap">
+          <h2 id="tradeoff-title" class="js-reveal">Energy and weight tradeoff</h2>
+          <p class="project-copy js-reveal">
+            The bank holds a tiny fraction of the pack energy, so it will not
+            extend flight time. What it offers is power for a few seconds. The
+            project question is whether that burst cuts voltage sag and helps
+            the sprint enough to justify the extra mass.
+          </p>
+          <div class="table-wrap js-reveal">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Bank</th>
+                  <th scope="col">Capacitance</th>
+                  <th scope="col">Energy at 8.1 V</th>
+                  <th scope="col">Usable to half voltage</th>
+                  <th scope="col">Cell mass</th>
+                  <th scope="col">Share of a 77 Wh pack</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">3S1P, 3 cells</th>
+                  <td>16.7 F</td>
+                  <td>547 J</td>
+                  <td>410 J</td>
+                  <td>36.6 g</td>
+                  <td>0.20%</td>
+                </tr>
+                <tr>
+                  <th scope="row">3S2P, 6 cells</th>
+                  <td>33.3 F</td>
+                  <td>1094 J</td>
+                  <td>820 J</td>
+                  <td>73.2 g</td>
+                  <td>0.39%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="project-copy js-reveal">
+            Flying mass for the hybrid add-on is currently an estimate: 36.6 g
+            of cells from the datasheet, plus about 15 g of wrap and balance
+            parts, about 80 g for the assembled board, and about 40 g of wiring
+            and mounts. That is roughly 172 g before the finished hardware is
+            weighed.
+          </p>
+          <p class="project-copy js-reveal">
+            A December 15 weight check put estimated all-up weight near 1.70 kg
+            with the hybrid system installed, against 5.33 kg of maximum thrust
+            from the stock X500 motors. That is about 3.1:1 thrust-to-weight on
+            paper. The finished aircraft still has to be weighed, and thrust
+            margin and center of gravity rechecked, before a first flight with
+            the bank.
+          </p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="parts-title">
+        <div class="wrap">
+          <h2 id="parts-title" class="js-reveal">Main components</h2>
+          <p class="project-note js-reveal">
+            Planned parts from the December 15 list. These are design choices,
+            not a record of hardware already in hand.
+          </p>
+          <div class="table-wrap js-reveal">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Role</th>
+                  <th scope="col">Part</th>
+                  <th scope="col">Why it is in the plan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Flight pack</th>
+                  <td>Tattu 5200 mAh 4S 35C</td>
+                  <td>Matches the X500 4S power path</td>
+                </tr>
+                <tr>
+                  <th scope="row">Supercap cells</th>
+                  <td>Maxwell BCAP0050 P270 S01</td>
+                  <td>50 F, 2.7 V, 12.2 g, 16 mΩ</td>
+                </tr>
+                <tr>
+                  <th scope="row">Power MOSFETs</th>
+                  <td>Infineon BSC014N06NS</td>
+                  <td>60 V, 1.45 mΩ, half-bridge and cutoff</td>
+                </tr>
+                <tr>
+                  <th scope="row">Gate driver</th>
+                  <td>TI UCC27211A</td>
+                  <td>Half-bridge driver with bootstrap diode</td>
+                </tr>
+                <tr>
+                  <th scope="row">12 V gate supply</th>
+                  <td>Murata OKI-78SR-12 or Pololu D24V10F12</td>
+                  <td>Keeps driver VDD off the 16.8 V bus rail</td>
+                </tr>
+                <tr>
+                  <th scope="row">Inductor</th>
+                  <td>Coilcraft XAL1510-472MED</td>
+                  <td>4.7 µH, 39 A saturation current</td>
+                </tr>
+                <tr>
+                  <th scope="row">Current monitors</th>
+                  <td>TI INA226 with Bourns 1 mΩ shunts</td>
+                  <td>Bus and bank voltage and current</td>
+                </tr>
+                <tr>
+                  <th scope="row">LiPo monitor</th>
+                  <td>TI BQ76920</td>
+                  <td>Per-cell monitor and hardware cutoffs</td>
+                </tr>
+                <tr>
+                  <th scope="row">Microcontroller</th>
+                  <td>STM32G431CBT6</td>
+                  <td>PWM with dead time, I2C, SPI</td>
+                </tr>
+                <tr>
+                  <th scope="row">Temperature</th>
+                  <td>Murata NCP18XH103</td>
+                  <td>Pack and converter temperature</td>
+                </tr>
+                <tr>
+                  <th scope="row">Logging</th>
+                  <td>JAE microSD socket</td>
+                  <td>On-board logs for the comparison tests</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="safety-title">
+        <div class="wrap">
+          <h2 id="safety-title" class="js-reveal">Safety and protection</h2>
+          <p class="project-copy js-reveal">
+            Battery and high-current work can start a fire. The planned approach
+            is to keep commercial sealed packs, fuse both energy stores, prove
+            every cutoff on the bench, and bring the converter up in stages.
+          </p>
+          <ul class="plain-list js-reveal">
+            <li>Charge LiPos in a fire-retardant bag, inside a metal container, at 1C or less, and never leave a charge unattended.</li>
+            <li>Do not change cell chemistry or construction. Retire any pack that is puffed, punctured, or damaged.</li>
+            <li>Treat a charged supercapacitor bank as live. Never exceed 2.7 V on a cell. Discharge through a resistor before handling.</li>
+            <li>Never connect an empty bank straight to a pack. Charge through the converter or a current-limiting resistor.</li>
+            <li>First power-up uses a current-limited supply and a resistor load, then a small bring-up pack, then the flight pack.</li>
+            <li>Check dead time and the switch-node waveform on a scope before applying real power. Shoot-through can destroy MOSFETs.</li>
+            <li>Prove over-current, over-voltage, and over-temperature trips with the supply current-limited. Never short-circuit test a LiPo.</li>
+            <li>Test order: bench, then props-off in the airframe, then tethered, then free flight.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="validation-title">
+        <div class="wrap">
+          <h2 id="validation-title" class="js-reveal">Validation plan</h2>
+          <p class="project-copy js-reveal">
+            The planned comparison is voltage sag, battery temperature, and time
+            to top speed, with and without the hybrid system, plus the weight
+            tradeoff. Baseline flights without the system come first. Results
+            below are pending because nothing has been tested.
+          </p>
+          <div class="table-wrap js-reveal">
+            <table class="data-table results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Without system</th>
+                  <th scope="col">With system</th>
+                  <th scope="col">Change</th>
+                  <th scope="col">How it will be measured</th>
+                </tr>
+              </thead>
+              <tbody data-results-body>
+                <tr>
+                  <th scope="row" data-label="Metric">Minimum bus voltage during a sprint</th>
+                  <td class="is-pending" data-label="Without system">Pending</td>
+                  <td class="is-pending" data-label="With system">Pending</td>
+                  <td class="is-pending" data-label="Change">Pending</td>
+                  <td data-label="How it will be measured">Logged bus voltage, 5 runs each</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap js-reveal">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Planned test</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">T-01</th>
+                  <td>Assemble the 3-cell bank, check balance within 20 mV, weigh it</td>
+                  <td class="is-pending">Pending</td>
+                </tr>
+                <tr>
+                  <th scope="row">T-02 to T-05</th>
+                  <td>Staged bring-up: logic power, gate drive, resistor load, then full bus voltage</td>
+                  <td class="is-pending">Pending</td>
+                </tr>
+                <tr>
+                  <th scope="row">T-06</th>
+                  <td>Move energy both ways at 10 A and measure efficiency</td>
+                  <td class="is-pending">Pending</td>
+                </tr>
+                <tr>
+                  <th scope="row">T-07 to T-08</th>
+                  <td>Protection trips and LiPo cutoffs on the bench</td>
+                  <td class="is-pending">Pending</td>
+                </tr>
+                <tr>
+                  <th scope="row">T-09 to T-10</th>
+                  <td>25 A bank-side sprint and efficiency at 5, 10, and 25 A</td>
+                  <td class="is-pending">Pending</td>
+                </tr>
+                <tr>
+                  <th scope="row">T-11 to T-15</th>
+                  <td>Baseline flights, props-off, tethered hover, flight comparison, weight tradeoff</td>
+                  <td class="is-pending">Pending</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="next-title">
+        <div class="wrap">
+          <h2 id="next-title" class="js-reveal">Next steps and open questions</h2>
+          <p class="project-copy js-reveal">
+            The next hardware work is to freeze the remaining design choices,
+            then draw the converter schematic and lay out a first board. A
+            second board revision is expected if the first spin needs fixes.
+            The target for a working version is early 2027.
+          </p>
+          <ul class="plain-list js-reveal">
+            <li>Settle the open design choices listed below, then draw the schematic.</li>
+            <li>Lay out a 4-layer board with 2 oz outer copper and keep the switch loop small.</li>
+            <li>Assemble and weigh the supercapacitor bank.</li>
+            <li>Bring the converter up on the bench, then install it and run the with-versus-without comparison.</li>
+          </ul>
+          <div class="open-list">
+            <article class="open-item js-reveal">
+              <h3>Reverse-polarity method</h3>
+              <p>A series MOSFET used as an ideal diode, or another method, still has to be chosen. A TVS diode is not reverse-polarity protection.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>LiPo cutoff topology</h3>
+              <p>High-side versus low-side switching is still open. Low-side switching would break the pack-to-drone ground path.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>BQ76920 sense resistor</h3>
+              <p>A 1 mΩ resistor makes the over-current thresholds coarse. The value still has to be set against X500 current.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>Pack fuse rating</h3>
+              <p>The motor path can draw far more than the 25 A converter current. The pack fuse still has to sit above peak load and below the wire rating.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>Gate-drive and 3.3 V regulators</h3>
+              <p>Two 12 V gate-supply candidates are listed. The 3.3 V regulator part is not chosen yet.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>Jetson signal interface</h3>
+              <p>Voltage, connector, and whether the target-spotted line is a digital flag or a serial message are still open.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>3S2P bank and alternate cells</h3>
+              <p>A six-cell bank test is optional. Lighter cells can be compared later on mass per joule.</p>
+            </article>
+            <article class="open-item js-reveal">
+              <h3>Unfinished limits</h3>
+              <p>Maximum added mass, target efficiency, board size, mounting location, and the board temperature range are still to be defined.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="future-title">
+        <div class="wrap">
+          <h2 id="future-title" class="js-reveal">Possible future extension</h2>
+          <p class="project-copy js-reveal">
+            After the core hybrid system is working, a solar docking station
+            could be a later add-on: a panel, its own charge controller, a
+            storage battery, and a charging pad. That work is outside the
+            current scope.
+          </p>
+          <div class="page-end-nav js-reveal">
+            <a class="project-back" href="../index.html#projects">
+              <span class="arrow" aria-hidden="true">←</span>
+              <span>Back to projects</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>© <span data-year>2026</span> <span data-field="footer-name">Zaver</span></p>
+      </div>
+    </footer>
+
+    <script src="../data/site.js"></script>
+    <script src="../data/hybrid-power.js"></script>
+    <script src="../js/project.js"></script>
+  </body>
+</html>

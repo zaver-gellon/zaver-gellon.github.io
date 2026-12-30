@@ -1,0 +1,83 @@
+// Hybrid LiPo + supercapacitor project page.
+// Leave a field empty until the real file or link exists. Empty fields stay hidden.
+window.HYBRID_POWER = {
+  github: "",
+  video: "",
+  photos: [
+    // { src: "../images/hybrid-board.jpg", alt: "Assembled converter board", caption: "Rev A converter board" },
+  ],
+  results: [
+    {
+      metric: "Minimum bus voltage during a sprint",
+      unit: "V",
+      without: "",
+      withSystem: "",
+      change: "",
+      method: "Logged bus voltage, 5 runs each",
+    },
+    {
+      metric: "Battery peak current in the sprint",
+      unit: "A",
+      without: "",
+      withSystem: "",
+      change: "",
+      method: "Bus-side shunt",
+    },
+    {
+      metric: "Battery temperature rise after 5 sprints",
+      unit: "°C",
+      without: "",
+      withSystem: "",
+      change: "",
+      method: "NTC on the pack, same start temperature",
+    },
+    {
+      metric: "Time to top speed",
+      unit: "s",
+      without: "",
+      withSystem: "",
+      change: "",
+      method: "PX4 log ground speed, 5 runs each",
+    },
+    {
+      metric: "Pre-charge time after target spotted",
+      unit: "s",
+      without: "",
+      withSystem: "",
+      change: "",
+      method: "Signal timestamp and bank voltage log",
+    },
+    {
+      metric: "Converter efficiency at 5, 10, and 25 A",
+      unit: "%",
+      without: "",
+      withSystem: "",
+      change: "",
+      method: "Input and output power on the bench, both directions",
+    },
+    {
+      metric: "Bank cell voltage spread after charge",
+      unit: "mV",
+      without: "",
+      withSystem: "",
+      change: "",
+      method: "Per-cell readings and a multimeter",
+    },
+    {
+      metric: "Added mass and share of takeoff mass",
+      unit: "g",
+      without: "",
+      withSystem: "",
+      change: "",
+      method: "Scale before and after installation",
+    },
+    {
+      metric: "Flight time change",
+      unit: "min",
+      without: "",
+      withSystem: "",
+      change: "",
+      method: "Same route and battery state",
+    },
+  ],
+};

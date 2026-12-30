@@ -145,19 +145,23 @@
       description.textContent = project.description || "";
 
       var link = element("a", "project-link");
-      link.href = project.github || "https://github.com/zaver-gellon";
-      if (/^https?:\/\//i.test(link.href)) {
+      var destination = project.href || project.github || "https://github.com/zaver-gellon";
+      link.href = destination;
+      var external = /^https?:\/\//i.test(destination);
+      if (external) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
       }
       var linkText = element("span");
-      linkText.textContent = "GitHub";
+      linkText.textContent = project.linkLabel || (project.href ? "View project" : "GitHub");
       var linkArrow = element("span", "arrow");
       linkArrow.setAttribute("aria-hidden", "true");
       linkArrow.textContent = "\u2192";
       var linkSr = element("span", "sr-only");
       linkSr.textContent =
-        " for " + (project.title || "this project") + " (opens in a new tab)";
+        " for " +
+        (project.title || "this project") +
+        (external ? " (opens in a new tab)" : "");
       link.appendChild(linkText);
       link.appendChild(linkArrow);
       link.appendChild(linkSr);

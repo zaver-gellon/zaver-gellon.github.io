@@ -26,11 +26,22 @@ Edit `data/projects.js` and add one object to `window.PROJECTS`:
   description: "One or two sentences.",
   image: "images/your-photo.jpg",
   alt: "What the image shows",
+  href: "projects/your-project.html",
+  linkLabel: "View project",
   github: "https://github.com/zaver-gellon/your-repo",
 },
 ```
 
-Leave `image` as `""` to show the grayscale placeholder. Cards lay out as one column on a phone and two columns on a wide screen. A single project stays a modest card instead of stretching across the page.
+Leave `image` as `""` to show the grayscale placeholder. If `href` is set, the card opens that page. Otherwise it uses `github`. Cards lay out as one column on a phone and two columns on a wide screen. A single project stays a modest card instead of stretching across the page.
+
+## Update the hybrid power project
+
+The hybrid LiPo + supercapacitor page is [`projects/hybrid-power.html`](projects/hybrid-power.html). Optional media and measured results live in [`data/hybrid-power.js`](data/hybrid-power.js).
+
+- Photos: add objects to `photos` with `src`, `alt`, and `caption`. Put the files in `images/`. The gallery stays hidden while the list is empty.
+- GitHub: set `github` to the repository URL when it exists. The link stays hidden while the field is empty.
+- Demo video: set `video` to the video URL when it exists. The link stays hidden while the field is empty.
+- Results: fill `without`, `withSystem`, and `change` for each metric. Empty cells stay marked Pending.
 
 ## Swap images
 
