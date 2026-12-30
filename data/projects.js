@@ -1,21 +1,27 @@
-// Projects render from this list. Add one by copying an object.
-// image: a file in images/. Leave it "" to use the grayscale placeholder.
-// github: the project repository. The profile link below is a placeholder.
 window.PROJECTS = [
   {
     title: "Autonomous Non-Kinetic Interceptor Drone",
     description:
-      "Placeholder. A small autonomous aircraft for non-kinetic intercept, covering airframe, flight control, and onboard sensing.",
+      "In progress. A small autonomous aircraft for non-kinetic intercept, covering airframe, flight control, and onboard sensing.",
     image: "images/interceptor-drone.svg",
     alt: "Top-down line drawing of a quadcopter interceptor",
-    github: "https://github.com/zaver-gellon",
   },
   {
-    title: "LiPo Battery Management System Board",
+    title: "Hybrid LiPo + Supercapacitor Power System",
     description:
-      "Placeholder. A board for charging, balancing, and monitoring lithium-polymer packs.",
-    image: "images/bms-board.svg",
-    alt: "Line drawing of a lithium-polymer battery management board",
-    github: "https://github.com/zaver-gellon",
+      "In progress, design phase. A power-electronics add-on for the interceptor: the 4S LiPo supplies cruise, and a supercapacitor bank is planned to cover the sprint.",
+    image: "images/hybrid-power-system.png",
+    alt: "Concept illustration of a LiPo pack, converter board, three supercapacitors, and a motor output",
+    href: "projects/hybrid-power.html",
+    linkLabel: "View project",
+  },
+  {
+    title: "Low-Power Ground Vibration Sensor",
+    description:
+      "In progress, concept stage. A planned geophone sensor with a low-noise analog front end, battery power, and a sleep mode, for perimeter and seismic monitoring.",
+    image: "images/ground-vibration-sensor.png",
+    alt: "Concept illustration of a geophone in the ground connected to a board with amplifier, filter, ADC, microcontroller, and battery",
+    href: "projects/vibration-sensor.html",
+    linkLabel: "View project",
   },
 ];
